@@ -1563,6 +1563,16 @@ function LoginPage({ form, setForm, status, onSubmit, onBack }) {
 }
 
 function CaptainBerthingRequestPage({ form, setForm, status, onSubmit, onBack, onLogin }) {
+  const [draftStatus, setDraftStatus] = useState(null);
+
+  function handleSaveDraft() {
+    localStorage.setItem(
+      "palBerthingRequestDraft",
+      JSON.stringify({ ...form, saved_at: new Date().toISOString() }),
+    );
+    setDraftStatus({ kind: "success", message: "Draft saved in this browser." });
+  }
+
   return (
     <main className="request-page">
       <header className="request-portal-header">
@@ -1653,10 +1663,11 @@ function CaptainBerthingRequestPage({ form, setForm, status, onSubmit, onBack, o
         </section>
 
         {status && <div className={`request-status request-status--${status.kind}`}>{status.message}</div>}
+        {draftStatus && <div className={`request-status request-status--${draftStatus.kind}`}>{draftStatus.message}</div>}
 
         <div className="request-actions-bar">
           <button className="request-cancel" type="button" onClick={onBack}>Cancel</button>
-          <button className="request-draft" type="button">Save Draft</button>
+          <button className="request-draft" type="button" onClick={handleSaveDraft}>Save Draft</button>
           <button type="submit"><Send size={16} />Submit Berthing Request</button>
         </div>
 
